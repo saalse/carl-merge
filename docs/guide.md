@@ -1,7 +1,11 @@
-# Carl Mergé: technical guide
+---
+title: "Carl Mergé: technical guide"
+sidebarTitle: Technical guide
+description: How Carl decides, how to adopt it, and every setting.
+---
 
 How Carl decides, how to adopt it, and every setting. For what Carl is and
-why it exists, see the [README](../README.md).
+why it exists, see the [README](https://github.com/saalse/carl-merge#readme).
 
 ## 1. How it decides, exactly
 

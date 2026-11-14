@@ -1,0 +1,21 @@
+{
+  "name": "Carl Mergé",
+  "colors": {
+    "primary": "#7C3AED"
+  },
+  "favicon": "/images/carl-merge-logo.png",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Carl Mergé",
+        "pages": ["index", "guide"]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/saalse/carl-merge"
+    }
+  }
+}
