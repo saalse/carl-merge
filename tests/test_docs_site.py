@@ -1,9 +1,9 @@
 """Locked: the docs site in `docs/` says what the repository says.
 
 `docs/index.mdx` is the README as the site's front page. Below its own header,
-it is the README word for word, with three differences: links to the technical
-guide on GitHub become `/guide` links on the site, the author credit is left
-out, and the README's HTML header is replaced by frontmatter and the logo.
+it is the README word for word, with two differences: links to the technical
+guide on GitHub become `/guide` links on the site, and the README's HTML
+header is replaced by frontmatter and the logo.
 Its description and facts line are the README's tagline and facts line.
 `docs/images/carl-merge-logo.png` is the package's logo, byte for byte, since
 the site can only serve images from inside `docs/`.
@@ -28,9 +28,7 @@ def _body(relpath: str) -> str:
 @pytest.mark.unit
 def test_front_page_is_the_readme():
     readme = _body("README.md").replace(GUIDE_ON_GITHUB, "/guide")
-    lines = [line for line in readme.splitlines() if not line.startswith("Made by ")]
-    expected = "\n".join(lines).rstrip() + "\n"
-    assert _body("docs/index.mdx") == expected
+    assert _body("docs/index.mdx") == readme
 
 
 def _plain(html: str) -> str:

@@ -11,13 +11,14 @@ One address is let through: carl-merge's own repository,
 and links. It is let through only exactly so: the same owner in any other
 address, or any other repository of that owner, is still a mark.
 
-The author credit is let through the same way, and only in `README.md` and
-`pyproject.toml`, where the README credit and the PyPI author and Homepage
-need it: the name `Alex Samson`, spelled exactly so, and the bare address
-`https://saalse.com`, ended by a space, a quote, a closing bracket, the end of
-the line or a closing punctuation mark. Any other spelling, a `www.`, a path,
-a port, a query, a fragment or a user part on that host, any other host of
-that owner, or the credit in any other file is still a mark.
+The author credit is let through the same way, and only in `README.md`,
+`docs/index.mdx` and `pyproject.toml`, where the README credit, its copy on
+the docs site and the PyPI author and Homepage need it: the name
+`Alex Samson`, spelled exactly so, and the bare address `https://saalse.com`,
+ended by a space, a quote, a closing bracket, the end of the line or a closing
+punctuation mark. Any other spelling, a `www.`, a path, a port, a query, a
+fragment or a user part on that host, any other host of that owner, or the
+credit in any other file is still a mark.
 
 Every tracked text file is read, except `uv.lock`, which holds only hashes and
 versions, this file, which spells the marks out, and PNG files (the logo and
@@ -44,7 +45,7 @@ MARKS = (
 OWN_REPO = re.compile(r"https://github\.com/saalse/carl-merge(?![\w.-])")
 AUTHOR = re.compile(r"(?<![\w-])Alex Samson(?![\w-])")
 HOMEPAGE = re.compile(r"https://saalse\.com(?=$|[\s\"')\]>]|[.,;:!?](?:\s|$))")
-CREDITED = ("README.md", "pyproject.toml")
+CREDITED = ("README.md", "docs/index.mdx", "pyproject.toml")
 FILES = ("README.md", "pyproject.toml", ".gitignore")
 TREES = ("src", "tests", "examples", "docs")
 
@@ -108,7 +109,7 @@ def test_own_repository_address_is_let_through(line):
 )
 def test_author_credit_is_let_through(line):
     assert _marks(line, credited=True) == []
-    assert _marks(line) != [], "the credit is a mark outside README and pyproject"
+    assert _marks(line) != [], "the credit is a mark outside the credited files"
 
 
 @pytest.mark.unit
