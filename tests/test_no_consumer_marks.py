@@ -20,8 +20,8 @@ a port, a query, a fragment or a user part on that host, any other host of
 that owner, or the credit in any other file is still a mark.
 
 Every tracked text file is read, except `uv.lock`, which holds only hashes and
-versions, this file, which spells the marks out, and the PNG logo, which is an
-image and holds no text.
+versions, this file, which spells the marks out, and PNG files (the logo and
+its copy for the docs site), which are images and hold no text.
 """
 
 import re
